@@ -55,7 +55,7 @@ function validateInputs(inlineScript: string, errorActionPreference: string) {
         throw new Error(`inlineScript is empty. Please enter a valid script.`);
     }
     if (azPSVersion !== "latest") {
-        if (!Utils.isValidVersion(azPSVersion)) {
+        if (!Utils.isValidVersion(azPSVersion) || !/^[0-9]+\.[0-9]+\.[0-9]+$/.test(azPSVersion)) {
             core.info(`Invalid azPSVersion : ${azPSVersion}. Using latest Az Module version.`);
             azPSVersion = 'latest';
         }
